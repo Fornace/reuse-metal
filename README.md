@@ -91,3 +91,14 @@ REUSE_PROFILE=1 build/reuse restore in.wav out.wav   # GPU time per kernel
 
 Weights: [`reuse-laughter-20261107`](https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/reuse-laughter-20261107/release.json)
 on Cloudflare R2, byte-identical to `nvidia/NVIDIA-NemotronLabs-RE-USE-laughter` at revision `1b1521dd` (OpenMDW-1.1).
+
+## The family
+
+Four native Metal 4.1 speech tools, installed the same way and covered by one team skill, `fornace-speech`.
+
+| Tool | Does | Repo | Install |
+|---|---|---|---|
+| kim-vocals (`melband`) | vocals and dialogue out of a mix | [melband-metal](https://github.com/Fornace/melband-metal) | `./install.sh kim-vocals` |
+| reuse-laughter (`reuse`) | speech restoration that keeps laughs and breaths | [reuse-metal](https://github.com/Fornace/reuse-metal) | `./install.sh reuse-laughter` |
+| orukeet | transcription with word times, SRT and VTT, diarization, VAD | [orukeet-metal](https://github.com/Fornace/orukeet-metal) | `./install.sh orukeet` |
+| ears (`ears`) | voice quality, emotion, vocal bursts, speaker vectors | [ears-metal](https://github.com/Fornace/ears-metal) | `./install.sh ears` |

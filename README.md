@@ -89,5 +89,5 @@ REUSE_PROFILE=1 build/reuse restore in.wav out.wav   # GPU time per kernel
 | `tools/reuse_reference.py` | PyTorch reference taps (official model code) |
 | `third_party/metal-cpp` | Apple metal-cpp (macOS 27.0.1), Apache-2.0 |
 
-Weights: [`reuse-laughter-20261107`](https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/reuse-laughter-20261107/MANIFEST.json)
+Weights: [`reuse-laughter-20261107`](https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/reuse-laughter-20261107/release.json)
 on Cloudflare R2, byte-identical to `nvidia/NVIDIA-NemotronLabs-RE-USE-laughter` at revision `1b1521dd` (OpenMDW-1.1).

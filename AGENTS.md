@@ -17,5 +17,5 @@ measurements and rejected experiments: `HANDOFF.md` (shared history with melband
 | Local install | `~/Models/reuse-laughter-current` via `~/works/repos/mac-models/install.sh reuse-laughter` |
 | Release staging copy | `~/works/artifacts/fornace-audio-releases/reuse-laughter-20261107` |
 | Upstream | `nvidia/NVIDIA-NemotronLabs-RE-USE-laughter` @ 1b1521dd, OpenMDW-1.1; clone in `~/works/reference/NVIDIA-NemotronLabs-RE-USE-laughter` |
-| Team skill | `reuse-speech` (`soffio://skills/team/fornace/reuse-speech`) |
+| Team skill | `fornace-speech` (`soffio://skills/team/fornace/fornace-speech`), covering the four family tools |
 | Separation companion | `~/works/repos/melband-metal` |

@@ -85,7 +85,7 @@ REUSE_PROFILE=1 build/reuse restore in.wav out.wav   # GPU time per kernel
 | `kernels/reuse.metal` | all kernels (MSL 4.1) |
 | `src/reuse.cpp` | weight packing, buffers, the per-chunk dispatch sequence and overlap-add |
 | `src/main.cpp` | CLI and WAV I/O |
-| `src/gpu.cpp` | Metal 4 host: MTL4 queue, residency set, argument table, parameter ring |
+| `host/` | shared host files, git subtree of `Fornace/metal-audio-host`: Metal 4 runtime (MTL4 queue, residency set, argument table, parameter ring), mmap safetensors, WAV I/O |
 | `tools/reuse_reference.py` | PyTorch reference taps (official model code) |
 | `third_party/metal-cpp` | Apple metal-cpp (macOS 27.0.1), Apache-2.0 |
 

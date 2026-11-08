@@ -1,4 +1,4 @@
-#include "../src/gpu.h"
+#include "../host/gpu.h"
 #include <cstdio>
 int main(int argc, char **argv) {
     Gpu g(argv[1]);

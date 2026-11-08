@@ -8,12 +8,15 @@ measurements and rejected experiments: `HANDOFF.md` (shared history with melband
 - Benchmarks under `fornace-gpu-lock run`, A/B interleaved; per-kernel profile with `REUSE_PROFILE=1 build/reuse restore`.
 - Exact-only: a change that lowers parity never becomes the default (owner, 2026-11-07). One dispatch path: a rejected
   variant is deleted, not kept behind an environment variable; git history keeps it.
+- `host/` is a squashed git subtree of `Fornace/metal-audio-host`: change those files there, then
+  `git subtree pull --prefix=host matchbox::github/Fornace/metal-audio-host main --squash` and run the parity check.
 
 ## Homes
 
 | What | Where |
 |---|---|
 | Code | `~/works/repos/reuse-metal`, `matchbox::github/Fornace/reuse-metal` |
+| Shared host files | `host/`, subtree of `~/works/repos/metal-audio-host` (`matchbox::github/Fornace/metal-audio-host`) |
 | Release (binary, metallib, weights, licences, release.json) | R2 `fornace-models/reuse-laughter-20261107/`, public `https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/reuse-laughter-20261107/` |
 | Local install | `~/Models/reuse-laughter-current` via `~/works/repos/mac-models/install.sh reuse-laughter` |
 | Release staging copy | `~/works/artifacts/fornace-audio-releases/reuse-laughter-20261107` |

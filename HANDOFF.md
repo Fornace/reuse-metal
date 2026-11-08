@@ -33,7 +33,7 @@ center, reflect pad).
 | What | Where |
 |---|---|
 | Code | `~/works/repos/melband-metal` |
-| Weights (converted) | `~/Models/kim-melband-vocals/` |
+| Weights (converted) | `~/Models/kim-vocals-current/models/` |
 | metal-cpp (read-only) | `~/works/reference/metal-cpp-macOS27.0.1` |
 | Scratch (bench input, taps) | `~/works/scratch/melband-metal/` |
 

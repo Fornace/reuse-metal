@@ -6,7 +6,8 @@ measurements and rejected experiments: `HANDOFF.md` (shared history with melband
 - Build: `make` (Xcode 27, macOS 27+). Parity before any kernel change lands: `build/reuse taps TAPS` (output ~47 dB
   end to end, `RU_TEACHER=1` >= 61.8 dB vs the PyTorch fp32 reference, no non-finite values).
 - Benchmarks under `fornace-gpu-lock run`, A/B interleaved; per-kernel profile with `REUSE_PROFILE=1 build/reuse restore`.
-- Exact-only: changes that lower parity stay opt-in behind an environment variable (owner, 2026-11-07).
+- Exact-only: a change that lowers parity never becomes the default (owner, 2026-11-07). One dispatch path: a rejected
+  variant is deleted, not kept behind an environment variable; git history keeps it.
 
 ## Homes
 

@@ -91,8 +91,8 @@ doubles it.
 - Mamba kernel history (one 10 s chunk, 60 calls): v1 16-row blocks 312 ms (in_proj 123, scan 122); v2 32 rows with
   z in device scratch 403 ms (scattered device stores); v3 32 rows, x and z in two phases through one threadgroup
   buffer 255 ms (in_proj 48, scan ~120) = default `ru_mamba3`; v4 half-precision scan 238 ms but teacher-forced
-  output 47.9 dB instead of 67.2: rejected. Variants stay in the metallib for ablation (RU_MAMBA_V1/V2, RU_HALF_SCAN,
-  RU_SKIP bitmask).
+  output 47.9 dB instead of 67.2: rejected. v1 to v4 and the split LN combine kernels are deleted; the RU_SKIP
+  ablation bitmask remains on `ru_mamba5`.
 - Speed: ~330 ms per 10 s chunk (~358 ms late in a sustained run). 10 min of kim output: hop 0.9 2.33 s per audio
   minute, hop 0.5 (the Space) 4.59 s/min; sibling's MPS port 23 s/min (short clips = one chunk each, ~2.0 s/min
   here). Chunking is not a free knob: hop 0.9 vs 0.5 outputs differ (SNR 12.9 dB overall, per-second median 26.9,
@@ -144,7 +144,7 @@ No int8 / half-scan defaults; anything that loses parity stays opt-in. Checkpoin
 - 2026-11-07 later: kim 0.64-0.67 s per audio minute (10 min in 6.4-6.7 s). RE-USE 4.42 s/min at hop 0.5, 2.32 s/min
   without overlap (sustained ~0.38 s per 10 s chunk vs ~0.30 s single-chunk: thermal). Added: inverse STFT as an fp32
   GEMM (5.7 -> 1.3 ms). Rejected with evidence: forward STFT as an fp32 GEMM (matmul2d fp32 runs at reduced internal
-  precision: magnitude 67 vs 121 dB, -4 dB end to end); warp-specialised Mamba (`ru_mamba6`, bit-identical, 2x
+  precision: magnitude 67 vs 121 dB, -4 dB end to end; code deleted); warp-specialised Mamba (`ru_mamba6`, deleted, bit-identical, 2x
   slower: 8-position blocks are barrier-bound; 16-position double buffering needs ~46 KB > 32 KB); lower threadgroup
   memory for occupancy (no change). Overlap probe: matmul2d on some simdgroups and ALU on others in one threadgroup
   overlap 70-85%, so a coarser producer/consumer split is the remaining structural idea for Mamba.
@@ -156,7 +156,7 @@ No int8 / half-scan defaults; anything that loses parity stays opt-in. Checkpoin
   Mamba-1 selective-scan arithmetic; fp32 matmul2d is reduced-precision internally (Rigel 2606.12765 on M4 Max;
   confirmed here: forward GEMM STFT 67 dB). Fused Mamba ablation (per chunk): full 257 ms = scan 101 + in_proj/x_proj 67
   + out/Wxsum ~35 + conv/LN/loads/barriers ~50: the parts add, nothing overlaps. Tried for overlap: 2 GPU queues with
-  independent chunks (-3.5%), warp specialisation (2x slower), ping-pong two-team schedule (1.65x slower, offset helps
+  independent chunks (-3.5%), warp specialisation (2x slower), ping-pong two-team schedule (`ru_mamba7`, deleted, 1.65x slower, offset helps
   only 6% vs lockstep), lower threadgroup memory (no change), 4-way partial sums in y (same speed: scan is
   throughput-bound, ~exp 0.48 + FMA 1.1 ms per call). Floor with an exact fp32 scan: ~100 ms per 10 s chunk for the scan
   alone (0.6 s per audio minute); with the rest of the network at today's cost the chunk is ~300 ms (1.8 s/min

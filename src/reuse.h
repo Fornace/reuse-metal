@@ -27,13 +27,12 @@ private:
     void run_norm(const Buf &x, bool half_t, const RuStatsP &sp, const Norm &n);
     void run_dense(const Dense &d, const Buf &in, Buf *outs, uint32_t H, uint32_t W, uint32_t Wp);
     Gpu &g_;
-    Buf win_, tw_, bfwd_, binv_, specx_;
+    Buf win_, tw_, binv_, specx_;
     Buf c1w_, c1b_, c2w_, c2b_;
     Norm c1n_, c2n_;
     Dense enc_;
     Buf mamba_w_[30][2];                                         // [block][time, freq]: fw block then bw block
-    Buf wxs_[30][2], wxsT_[30][2], wxsTh_[30][2], bop_[30][2], lnw_[30][2], lnb_[30][2];
-    Buf zs_;
+    Buf wxsTh_[30][2], bop_[30][2], lnw_[30][2], lnb_[30][2];
     Decoder mag_, pha_;
     uint32_t last_H_ = 0;
 };

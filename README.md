@@ -22,7 +22,7 @@ podcast voice.
 On a Fornace Mac, through the model registry (binary, metallib and weights, BLAKE3-verified):
 
 ```bash
-cd ~/works/repos/mac-models && ./install.sh reuse-laughter
+cd ~/works/repos/fornace-models && ./install.sh reuse-laughter
 ~/Models/reuse-laughter-current/bin/reuse restore speech.wav restored.wav
 ```
 

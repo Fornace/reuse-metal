@@ -18,7 +18,7 @@ measurements and rejected experiments: `HANDOFF.md` (shared history with melband
 | Code | `~/works/repos/reuse-metal`, `matchbox::github/Fornace/reuse-metal` |
 | Shared host files | `host/`, subtree of `~/works/repos/metal-audio-host` (`matchbox::github/Fornace/metal-audio-host`) |
 | Release (binary, metallib, weights, licences, release.json) | R2 `fornace-models/reuse-laughter-20261107/`, public `https://pub-06296f388be24ad49bd4b3555598523b.r2.dev/reuse-laughter-20261107/` |
-| Local install | `~/Models/reuse-laughter-current` via `~/works/repos/mac-models/install.sh reuse-laughter` |
+| Local install | `~/Models/reuse-laughter-current` via `~/works/repos/fornace-models/install.sh reuse-laughter` |
 | Release staging copy | `~/works/artifacts/fornace-audio-releases/reuse-laughter-20261107` |
 | Upstream | `nvidia/NVIDIA-NemotronLabs-RE-USE-laughter` @ 1b1521dd, OpenMDW-1.1; clone in `~/works/reference/NVIDIA-NemotronLabs-RE-USE-laughter` |
 | Team skill | `fornace-speech` (`soffio://skills/team/fornace/fornace-speech`), covering the four family tools |
